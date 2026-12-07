@@ -1,7 +1,94 @@
-[build]
-  publish = "."
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botnet Traffic Classification — Netlify Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Botnet Traffic Classification Using Network Communication Patterns</h1>
+      <p class="subtitle">Browser-Based NetFlow Preprocessing &amp; Random Forest / Decision Tree Classifier (GitHub + Netlify)</p>
+    </div>
+    <div class="upload-box">
+      <label for="csvInput" class="btn">Upload .csv / .binetflow</label>
+      <input type="file" id="csvInput" accept=".csv,.binetflow,.txt" hidden />
+      <button id="sampleBtn" class="btn btn-secondary">Load Sample Data</button>
+    </div>
+  </header>
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  <main class="container">
+    <section class="kpis">
+      <div class="card">
+        <span class="label">Total Raw Flows</span>
+        <strong id="kpiRaw">0</strong>
+      </div>
+      <div class="card">
+        <span class="label">Filtered Flows (Normal + Botnet)</span>
+        <strong id="kpiClean">0</strong>
+      </div>
+      <div class="card">
+        <span class="label">Random Forest Accuracy</span>
+        <strong id="kpiAcc">0.00%</strong>
+      </div>
+      <div class="card">
+        <span class="label">Random Forest F1-Score</span>
+        <strong id="kpiF1">0.00%</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Model Comparison (Test Split: 70% Train / 30% Test)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>TN</th>
+            <th>FP</th>
+            <th>FN</th>
+            <th>TP</th>
+          </tr>
+        </thead>
+        <tbody id="metricsBody">
+          <tr><td colspan="9">Load a dataset or click "Load Sample Data" to run classification.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Top Engineered Feature Signals (Botnet vs. Normal Medians)</h2>
+        <div id="featureBars" class="bars"></div>
+      </div>
+      <div class="panel">
+        <h2>Sample Flow Predictions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Proto</th>
+                <th>Dport</th>
+                <th>Bytes/Pkt</th>
+                <th>Pkts/Sec</th>
+                <th>Actual</th>
+                <th>Predicted</th>
+              </tr>
+            </thead>
+            <tbody id="predBody">
+              <tr><td colspan="6">No predictions yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
